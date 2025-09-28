@@ -1,0 +1,74 @@
+.homepage-container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.background-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+
+/* Frosted blur overlay */
+.blur-overlay {
+  position: absolute;
+  inset: 0;
+  backdrop-filter: blur(0px) brightness(1);
+  background: rgba(0, 0, 0, 0);
+  transform: translateY(-100%);   /* start hidden above */
+  transition:
+    backdrop-filter 2s ease,
+    background 2s ease,
+    transform 1.8s ease-in-out;   /* smooth slide */
+  z-index: 5;
+}
+
+.blur-overlay.active {
+  backdrop-filter: blur(12px) brightness(0.85);
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.35) 0%,
+    rgba(0, 0, 0, 0.15) 50%,
+    rgba(0, 0, 0, 0.25) 100%
+  );
+  transform: translateY(0); /* slide down to cover */
+}
+
+/* Content */
+.homepage-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  color: white;
+}
+
+.homepage-content h1 {
+  font-size: 4rem;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.homepage-content p {
+  font-size: 1.5rem;
+  margin-top: 1rem;
+  opacity: 0.9;
+}
+
+@keyframes text-glow {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.animate-text-glow {
+  background-size: 200% 200%;
+  animation: text-glow 5s ease infinite;
+}
